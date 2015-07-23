@@ -1,0 +1,299 @@
+Welcome to the Voting_App wiki!
+
+Smart Meeting Manager
+Author:                                                                                                                                              T.Pugazhendhi 
+
+Member: Gopal Prasad
+        Gourav Walia 
+
+1)	Introduction
+		Android voting pad application is a meeting scheduler and meeting management App with options to create groups and notifying the meeting events with added features for adding the reviews, comments, Votes and Slot Booking. 
+It has two modules.
+•	Server App
+Server app used by the Meeting Organizer or Club President for creating the Event, Adding new members in club , Creating the new Meeting and assigning the roles, view slots, View reviews and Votes. 
+•	Client App
+Used by visitors & club members to know the club events and timings,
+and for booking the slot , 
+
+2)	Solution Diagram
+
+ 
+
+
+Note * : Just for View Kept one Server in every Club , it can be More than One also , to manage the members
+3)	Project Overview
+
+Currently there are 10 to 15 clubs, Each Club operate with same meeting rules followed with club member and roles.  
+Meetings Consists of following Segments, 
+•	Prepared Speech   - Members will prepare for Speech before arriving for the meeting and present their speech, in a meeting there will be maximum 3 to 4 speech. this will be slot base , members will book their slot , before presenting the speech 
+•	Table Topics - 
+•	Evaluation – Individual and General Evaluator , validate the quality of the speech and the meeting 
+•	Awards – Awards will be given at the end of the meetingfor. 
+	Best Meeting Speaker
+	Best Table Topic Speaker
+	Best Evaluator
+	Best Role Taker  
+
+Roles are described as Follows
+Roles:
+•	Master       : Meeting Organizer
+•	General Evaluator  : Speech evaluator and The Overall Meeting 
+•	Timer            : Monitors the Timing of every speech and for the whole meeting. 
+•	Ah-Counter         : Observe the Ah’s used in the speech and report it 
+•	Grammarian: Validates the Grammar used in the speech and report
+•	Evaluator         : Evaluates the Individual Speech 
+•	Topics master       : Randomly calls the Member or Guest for Table Topics context and give them Topic to speak
+•	Meeting Speakers      : List of members present speech 
+•	Table Topics Speakers :List of Members participate in the Table topics context.
+
+
+
+
+
+
+
+4)	Modules 
+a)	Server App 
+	Register Club.
+	Create Meeting&Notifying to Members.
+Assign the Roles(Refer from SlotBooking). 
+	View Meetings – Includes the old & Current Meeting.
+	View Slot
+	Enroll Members.
+Note (Server App Can be managed my One or More People, in a club), There should not be any restriction that it can run only in one device).
+i)	Register Club 
+•	Id              :<Number>
+•	Name:<Name>
+•	Location  :<Name>
+    City          :
+    State        :
+    Country   :
+•	Contacts  :<Name>
+•	   Password: <Password>
+
+Toke to login screen and Success and populate the results
+Note (Club can be registered only once)
+
+ii)	Create Meeting
+	Meeting No         : <Number>
+	Theme                  :< Name>
+<Description>
+
+	Word of the Day : <String >
+	Time & Date        :  <Calendar With Time Option Selection>
+Role Takers: 
+•	Master of Ceremony: <Name>
+•	General Evaluator       :<Name>
+•	Table Topics Master   : <Name>
+•	Timer                             :<Name>
+•	  Ah Counter                   :<Name>
+•	  Grammarian                :<Name>
+•	  Evaluator                      :<List>
+<Name> (1)
+<Name> (2)
+<Name> (3)
+* Note here Max 3 to 5
+
+•	Speaker  :<List>
+<Name>(1)
+<Speech Title>
+		<Evaluator>
+
+<Name>(2)
+<Speech Title>
+		<Evaluator>
+
+* Note here Max 3 to 5
+
+
+| Create Button|
+
+Note * | Check Box – for to send or not Notification| Send Notifications to all Member’s   (By Mail &and Through Client App – With Following as Agenda).
+iii)	View Meetings
+Modifying allowed only if the Meeting is Not Finished.
+	It helps to view the Current Meeting Status and the old meeting Status
+	For Current Meeting (It should summarize the Meeting Reviews and Other comments added by the role takers or visitors)
+
+Screen 1: 
+<List >
+<Meeting name: Time – Status >
+<Meeting name: Time – Status >
+<Meeting name: Time – Status >
+<Meeting name: Time – Status >
+<List>
+ Here Option to Modify the Edited Meeting Details & Update (Populate Only 4 Old meetings) 
+Keep search option to view very old meetings
+
+	      Screen 2: 
+
+On Clicking the Meeting name, it should take to, Form should Look Like as bellow 
+Tab :  <Meeting Reviews>  -  <Summary>
+
+<Meeting Reviews - Tab>
+
+<Role Name – Member Name>
+		<Grammarian>
+<Timer>
+<Ah Counter>
+<Evaluator>
+<Reviews>
+	<Member name – Comments description >
+<Member name – Comments description >
+<Member name – Comments description >
+<Reviews>
+…
+<Role Name – Member Name>
+…
+<Role Name – Member Name>
+…
+
+
+
+<Summary - Tab>
+	Best Meeting Speaker
+< Name> - <Vote>
+< Name> - <Vote>
+< Name> - <Vote>
+	Best Table Topic Speaker
+< Name> - <Vote>
+< Name> - <Vote>
+< Name> - <Vote>
+	Best Evaluator
+< Name> - <Vote>
+< Name> - <Vote>
+< Name> - <Vote>
+	Best Role Taker  
+< Name> - <Vote>
+< Name> - <Vote>
+< Name> - <Vote>
+iv)	View Slot
+It act as viewer, to check whether any member has booked slot for any role. 
+Currently (slot booking restricted for Only Next Upcoming Meeting), Later it will be enhanced like a Calendar Control, and assigning the slot for future meetings too
+<Role Name> (for Role Names Refer the Create Meeting Form, under Role Assignment) 
+<Members  Name>
+<Members  Name>
+<Role Name >
+<Members Name>
+<Members Name>
+v)	Enroll Members
+Option to search, view details (like mail, contact No), Add manually new member, Auto Request from the Client App 
+(In Future – chat will be enabled, if online using the client app)
+<List>
+<Member Name> - <On Expand -> Member Details>
+<Member Name> -<On Expand -> Member Details>
+…
+<List>
+
+a)	Client App
+	Register
+	View Meeting& Add Reviews
+	Role Taker Tools
+	Register Slot
+i)	Register
+	   Id              :<Number Manually> , <Automatic>
+	   Name * :<Name>
+	   Job  Position      : 
+	Contact  Details     
+      Mail                 : 
+      Phone No       :  
+	Choose Club     :<Cub Country >
+<Club State>
+< Club City >
+<Club Id - Name >    - or directly enter the Id here click {Find} 
+                                                                                                      Automatically fetch the details and show
+                                              {Register - Button} 
+
+After registration: Take to Login 
+Name :
+Password : 
+Club Id : 
+If Verified, popup the menus. 
+
+After Registration, in the server for the particular Club will get notification, and they will click Accept, Only after that user should be allowed to login.
+ii)	View Meetings  
+	It helps to view the Current Meeting Status and the old meeting Status
+	For Current Meeting (It should summarize the Meeting Reviews and option to add  comments)
+
+Screen 1: 
+<List >
+<Meeting name: Time – Status -Agenda>
+<Meeting name: Time – Status - Agenda>
+<Meeting name: Time – Status - Agenda>
+<Meeting name: Time – Status - Agenda>
+<List>
+ (Populate Only 4 Old meetings) 
+Keep search option to view very old meetings
+	      Screen 2: 
+On Clicking the Meeting name, it should take to, Form should Look Like as bellow  
+Tab :  <Meeting Reviews& Vote >  -  <Summary>
+
+<Meeting Reviews - Tab>
+	Best Meeting Speaker
+< Name> -< Add Review >
+<Vote – Yes / No>
+< Name> -< Add Review >
+<Vote – Yes / No>
+   …. 
+
+	Best Table Topic Speaker
+	Best Evaluator
+	Best Role Taker  
+
+
+
+
+
+<Summary– Tab> - Show Results 
+
+	Best Meeting Speaker
+< Name> - <Vote>
+< Name> - <Vote>
+< Name> - <Vote>
+	Best Table Topic Speaker
+< Name> - <Vote>
+< Name> - <Vote>
+< Name> - <Vote>
+	Best Evaluator
+< Name> - <Vote>
+< Name> - <Vote>
+< Name> - <Vote>
+	Best Role Taker  
+< Name> - <Vote>
+< Name> - <Vote>
+< Name> - <Vote>
+
+iii)	Role Taker Tools
+(1)	  Timer
+Select < Role - Name>“Start| Stop Button“ 
+Summary: 
+Name: < Time taken – summary >
+<Splits>
+<Splits>
+(2)	Evaluator Form
+Select < Role - Name >- Fill Form 
+Summary: 
+Name: < Time taken – summary >
+<Splits>
+<Splits>
+
+
+
+(3)	Grammarian
+Select < Role - Name >   - Fill Comments
+Summary: 
+Name: < Time taken – summary >
+<Splits>
+<Splits>
+
+(4)	Ah Counter
+Select < Role - Name >   - Add/ Remove
+Summary: 
+Name: < Time taken – summary >
+<Splits>
+<Splits>
+
+iv)	Register Slot
+<Next Meeting>
+List the Role, take the input and submit Button.
+
+**********<End>*********
